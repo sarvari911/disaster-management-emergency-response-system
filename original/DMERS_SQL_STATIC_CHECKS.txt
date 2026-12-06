@@ -1,0 +1,13 @@
+DMERS PostgreSQL script static validation summary
+Generated: 2026-10-24
+
+PASS: 37 CREATE TABLE definitions (33 entity tables + 4 associative tables).
+PASS: 252 table columns found by scanning CREATE TABLE definitions.
+PASS: all 66 parsed FOREIGN KEY declarations reference defined source/target tables and columns.
+PASS: 30 declared trigger functions and 100 parsed trigger declarations; every trigger target table and called function is defined.
+PASS: dollar-quoted function bodies are paired; all composite consistency FKs appear after their referenced composite unique keys; no obvious MySQL-only syntax remains.
+PASS: schema script is wrapped in BEGIN/COMMIT; sample/test scripts contain no psql-only meta-commands and can be opened in pgAdmin Query Tool.
+
+NOT RUN: PostgreSQL server execution. There is no accessible running PostgreSQL server / psql executable in this environment. Treat these as statically checked implementation drafts until schema, seed data, and tests are run against a real PostgreSQL database.
+
+Key implementation note: in the Chapter 4 Relief Distribution attribute table, distribution_id is mislabeled as a self-referencing FK. The relational signature and conceptual model say it is the primary key; the SQL follows the primary-key interpretation. Correct the report table before final assembly.
